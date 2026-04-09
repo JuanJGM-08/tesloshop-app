@@ -1,3 +1,6 @@
+Perfecto, aquí tienes tu README limpio, profesional y sin emojis, listo para copiar y pegar:
+
+```markdown
 # TesloShop App
 Aplicación contenerizada con Docker
 
@@ -19,6 +22,7 @@ Todos los servicios se comunican mediante una red interna de Docker llamada `tes
 
 ## Flujo de la aplicación
 
+```
 
 [ Usuario ]
 ↓
@@ -28,6 +32,7 @@ Todos los servicios se comunican mediante una red interna de Docker llamada `tes
 ↓
 [ PostgreSQL ]
 
+````
 
 ---
 
@@ -47,123 +52,204 @@ Todos los servicios se comunican mediante una red interna de Docker llamada `tes
 ```bash
 git clone <url-del-repo>
 cd tesloshop
-2. Crear archivo de entorno
+````
+
+### 2. Crear archivo de entorno
+
+```bash
 cp .env.example .env
+```
 
-Editar el archivo .env y configurar:
+Editar el archivo `.env` y configurar:
 
+```env
 POSTGRES_PASSWORD=tu_password
 DB_PASSWORD=tu_password
 JWT_SECRET=una_clave_segura
-3. Dar permisos a los scripts
+```
+
+---
+
+### 3. Dar permisos a los scripts
+
+```bash
 chmod +x start.sh stop.sh
-4. Ejecutar la aplicación
+```
+
+---
+
+### 4. Ejecutar la aplicación
 
 Opción con script:
 
+```bash
 ./start.sh
+```
 
 O directamente con Docker:
 
+```bash
 docker compose up --build -d
-Verificar servicios
+```
+
+---
+
+## Verificar servicios
+
+```bash
 docker compose ps
+```
 
 Debes ver:
 
-teslo-db → running (healthy)
-teslo-backend → running
-teslo-frontend → running
-Acceso a la aplicación
-Frontend: http://localhost
-Backend API: http://localhost:3000/api
-Swagger: http://localhost:3000/api/docs
-Ejecutar seed (datos de prueba)
+* teslo-db → running (healthy)
+* teslo-backend → running
+* teslo-frontend → running
+
+---
+
+## Acceso a la aplicación
+
+* Frontend: [http://localhost](http://localhost)
+* Backend API: [http://localhost:3000/api](http://localhost:3000/api)
+* Swagger: [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
+
+---
+
+## Ejecutar seed (datos de prueba)
+
+```
 http://localhost:3000/api/seed
+```
 
 Esto cargará productos y usuarios de prueba.
 
-Explicación de servicios
-Base de datos (PostgreSQL)
-Imagen: postgres:14.3
-Volumen persistente: postgres-data
-Configuración mediante variables de entorno
-Incluye healthcheck
-Backend (NestJS)
-Construido con Docker multi-stage
-Modos:
-dev: hot-reload
-prod: optimizado para producción
+---
+
+## Explicación de servicios
+
+### Base de datos (PostgreSQL)
+
+* Imagen: postgres:14.3
+* Volumen persistente: postgres-data
+* Configuración mediante variables de entorno
+* Incluye healthcheck
+
+---
+
+### Backend (NestJS)
+
+* Construido con Docker multi-stage
+* Modos:
+
+  * dev: hot-reload
+  * prod: optimizado para producción
 
 Funcionalidades:
 
-API REST
-Conexión a PostgreSQL
-Autenticación con JWT
-Endpoint /api/seed
+* API REST
+* Conexión a PostgreSQL
+* Autenticación con JWT
+* Endpoint `/api/seed`
 
 Puerto:
 
+```
 http://localhost:3000
-Frontend (Angular + Nginx)
-Angular compilado en etapa de build
-Servido con Nginx en producción
+```
+
+---
+
+### Frontend (Angular + Nginx)
+
+* Angular compilado en etapa de build
+* Servido con Nginx en producción
 
 Nginx se encarga de:
 
-Servir la SPA
-Manejar rutas (SPA routing)
-Cachear archivos estáticos
-Hacer proxy hacia el backend (/api)
+* Servir la SPA
+* Manejar rutas (SPA routing)
+* Cachear archivos estáticos
+* Hacer proxy hacia el backend (/api)
 
 Puerto:
 
+```
 http://localhost
-Docker Compose
+```
 
-El archivo docker-compose.yml se encarga de:
+---
 
-Crear contenedores
-Configurar la red interna (teslo-network)
-Gestionar volúmenes persistentes
-Definir dependencias entre servicios
+## Docker Compose
+
+El archivo `docker-compose.yml` se encarga de:
+
+* Crear contenedores
+* Configurar la red interna (teslo-network)
+* Gestionar volúmenes persistentes
+* Definir dependencias entre servicios
 
 Servicios definidos:
 
-db → PostgreSQL
-backend → NestJS
-frontend → Angular + Nginx
-Scripts
-start.sh
-Verifica que Docker esté activo
-Construye las imágenes
-Levanta los contenedores
+* db → PostgreSQL
+* backend → NestJS
+* frontend → Angular + Nginx
+
+---
+
+## Scripts
+
+### start.sh
+
+* Verifica que Docker esté activo
+* Construye las imágenes
+* Levanta los contenedores
 
 Uso:
 
+```bash
 ./start.sh
-stop.sh
-Detiene todos los servicios
+```
+
+---
+
+### stop.sh
+
+* Detiene todos los servicios
 
 Uso:
 
+```bash
 ./stop.sh
-Comandos útiles
+```
+
+---
+
+## Comandos útiles
 
 Ver logs:
 
+```bash
 docker compose logs -f
+```
 
 Ver solo backend:
 
+```bash
 docker compose logs -f backend
+```
 
 Reiniciar todo:
 
+```bash
 docker compose down -v
-docker compose up --build -dd
+docker compose up --build -d
+```
 
-Evidencias (Capturas)
+---
+
+## Evidencias (capturas)
+
 
 error1 
 
